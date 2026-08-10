@@ -1,0 +1,353 @@
+{
+  "title": "V5 mixture micro-proxy",
+  "role": "method rehearsal for 1B/3B protocol \u2014 not a substitute for full proxy trains",
+  "seed": 42,
+  "device": "cpu",
+  "train_tokens_per_mix": 80000,
+  "protected_floors": {
+    "indic": 0.12,
+    "agentic": 0.02
+  },
+  "indic_tiers_absolute_at_2T": {
+    "A_verified_native": {
+      "share_of_indic": 0.4,
+      "tokens_B_at_2T": 128.0
+    },
+    "B_unverified_crawl": {
+      "share_of_indic": 0.25,
+      "tokens_B_at_2T": 80.0
+    },
+    "C_translated": {
+      "share_of_indic": 0.2,
+      "tokens_B_at_2T": 64.0
+    },
+    "D_synthetic": {
+      "share_of_indic": 0.15,
+      "tokens_B_at_2T": 48.0
+    }
+  },
+  "anneal_reserve": {
+    "fraction_of_total_budget": 0.02,
+    "tokens_at_2T_B": 40.0,
+    "held_back": [
+      "Tier-A Indic",
+      "long agentic trajectories",
+      "long reasoning (HIGH/ULTRA)"
+    ]
+  },
+  "mixtures": {
+    "v5_main": {
+      "mixture": "v5_main",
+      "shares": {
+        "web": 0.34,
+        "code": 0.24,
+        "indic": 0.16,
+        "stem": 0.12,
+        "reasoning": 0.06,
+        "longctx": 0.06,
+        "agentic": 0.02
+      },
+      "floors_ok": {
+        "indic": true,
+        "agentic": true
+      },
+      "train_tokens": 80000,
+      "steps": 800,
+      "train_sec": 4.58,
+      "final_train_loss": 2.3672,
+      "heldout_ppl": {
+        "web": 8.956,
+        "code": 11.708,
+        "indic": 11.413,
+        "stem": 11.27,
+        "reasoning": 12.329,
+        "longctx": 10.582,
+        "agentic": 14.489
+      },
+      "supply_check_2T": [
+        {
+          "lane": "web",
+          "share": 0.34,
+          "demand_B": 680.0,
+          "supply_B": 4500.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "code",
+          "share": 0.24,
+          "demand_B": 480.0,
+          "supply_B": 1100.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "indic",
+          "share": 0.16,
+          "demand_B": 320.0,
+          "supply_B": 276.0,
+          "status": "needs_repetition",
+          "epochs_if_unique_cap": 1.16,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "stem",
+          "share": 0.12,
+          "demand_B": 240.0,
+          "supply_B": 250.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "reasoning",
+          "share": 0.06,
+          "demand_B": 120.0,
+          "supply_B": 85.1,
+          "status": "needs_repetition",
+          "epochs_if_unique_cap": 1.41,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "longctx",
+          "share": 0.06,
+          "demand_B": 120.0,
+          "supply_B": 100.0,
+          "status": "needs_repetition",
+          "epochs_if_unique_cap": 1.2,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "agentic",
+          "share": 0.02,
+          "demand_B": 40.0,
+          "supply_B": 0.63,
+          "status": "must_synthesize",
+          "epochs_if_unique_cap": 0.02,
+          "synth_gap_B": 39.37
+        }
+      ]
+    },
+    "naive_web": {
+      "mixture": "naive_web",
+      "shares": {
+        "web": 0.7,
+        "code": 0.15,
+        "indic": 0.05,
+        "stem": 0.06,
+        "reasoning": 0.02,
+        "longctx": 0.015,
+        "agentic": 0.005
+      },
+      "floors_ok": {
+        "indic": false,
+        "agentic": false
+      },
+      "train_tokens": 80000,
+      "steps": 800,
+      "train_sec": 4.96,
+      "final_train_loss": 2.253,
+      "heldout_ppl": {
+        "web": 8.822,
+        "code": 12.266,
+        "indic": 12.03,
+        "stem": 12.156,
+        "reasoning": 13.743,
+        "longctx": 12.038,
+        "agentic": 17.25
+      },
+      "supply_check_2T": [
+        {
+          "lane": "web",
+          "share": 0.7,
+          "demand_B": 1400.0,
+          "supply_B": 4500.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "code",
+          "share": 0.15,
+          "demand_B": 300.0,
+          "supply_B": 1100.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "indic",
+          "share": 0.05,
+          "demand_B": 100.0,
+          "supply_B": 276.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "stem",
+          "share": 0.06,
+          "demand_B": 120.0,
+          "supply_B": 250.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "reasoning",
+          "share": 0.02,
+          "demand_B": 40.0,
+          "supply_B": 85.1,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "longctx",
+          "share": 0.015,
+          "demand_B": 30.0,
+          "supply_B": 100.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "agentic",
+          "share": 0.005,
+          "demand_B": 10.0,
+          "supply_B": 0.63,
+          "status": "must_synthesize",
+          "epochs_if_unique_cap": 0.06,
+          "synth_gap_B": 9.37
+        }
+      ]
+    },
+    "no_floor": {
+      "mixture": "no_floor",
+      "shares": {
+        "web": 0.5,
+        "code": 0.28,
+        "indic": 0.08,
+        "stem": 0.1,
+        "reasoning": 0.03,
+        "longctx": 0.01,
+        "agentic": 0.0
+      },
+      "floors_ok": {
+        "indic": false,
+        "agentic": false
+      },
+      "train_tokens": 80000,
+      "steps": 800,
+      "train_sec": 4.49,
+      "final_train_loss": 2.4017,
+      "heldout_ppl": {
+        "web": 8.843,
+        "code": 11.596,
+        "indic": 11.844,
+        "stem": 11.37,
+        "reasoning": 13.358,
+        "longctx": 12.442,
+        "agentic": 3043.133
+      },
+      "supply_check_2T": [
+        {
+          "lane": "web",
+          "share": 0.5,
+          "demand_B": 1000.0,
+          "supply_B": 4500.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "code",
+          "share": 0.28,
+          "demand_B": 560.0,
+          "supply_B": 1100.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "indic",
+          "share": 0.08,
+          "demand_B": 160.0,
+          "supply_B": 276.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "stem",
+          "share": 0.1,
+          "demand_B": 200.0,
+          "supply_B": 250.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "reasoning",
+          "share": 0.03,
+          "demand_B": 60.0,
+          "supply_B": 85.1,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "longctx",
+          "share": 0.01,
+          "demand_B": 20.0,
+          "supply_B": 100.0,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        },
+        {
+          "lane": "agentic",
+          "share": 0.0,
+          "demand_B": 0.0,
+          "supply_B": 0.63,
+          "status": "covered",
+          "epochs_if_unique_cap": 1.0,
+          "synth_gap_B": 0.0
+        }
+      ]
+    }
+  },
+  "h1_decision": {
+    "hypothesis": "H1",
+    "confirmed": false,
+    "indic_ppl_relative_drop": 0.0513,
+    "agentic_ppl_relative_drop": 0.1601,
+    "code_ppl_ratio_v5_over_naive": 0.9545,
+    "thresholds": {
+      "indic_drop_min": 0.08,
+      "agentic_drop_min": 0.08,
+      "code_ppl_ratio_max": 1.1
+    },
+    "interpretation": "Micro-proxy did not clear thresholds \u2014 revisit shares or train longer before trusting at 1B/3B."
+  },
+  "full_scale_protocol": {
+    "scales": [
+      "1B params",
+      "3B params"
+    ],
+    "tokens_each": "20B matched budget",
+    "arms": [
+      "v5_main",
+      "naive_web"
+    ],
+    "confirm_metrics": {
+      "indic": "MILU / IndicGenBench proxy + Hindi held-out PPL",
+      "agentic": "BFCL-mini tool-call accuracy",
+      "code": "HumanEval-lite / LiveCodeBench-lite pass@1",
+      "stability": "grad-norm spike < 3\u00d7 at mixture seams"
+    },
+    "promote_to_full_scale_if": "H1 holds at both 1B and 3B with same direction"
+  }
+}

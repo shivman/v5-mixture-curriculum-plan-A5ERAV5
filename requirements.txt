@@ -1,0 +1,10 @@
+# Dependencies live in the shared ERAv5 root env:
+#   ../../requirements.txt  (from this folder: ERAv5/requirements.txt)
+#   ../../.venv
+#
+# Setup once from ERAv5 master:
+#   python3 -m venv .venv
+#   .venv/bin/pip install -r requirements.txt
+#
+# Run proxy:
+#   ../../.venv/bin/python proxy/run_proxy.py
